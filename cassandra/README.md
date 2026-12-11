@@ -1,7 +1,7 @@
 # cassandra
 
 <p align="center">
-  <img src="images/cassandra.png" />
+  <img src="assets/cassandra.png" />
 </p>
 
 # Commands

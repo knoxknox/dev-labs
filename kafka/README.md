@@ -1,7 +1,7 @@
 # kafka
 
 <p align="center">
-  <img src="images/kafka.png" />
+  <img src="assets/kafka.png" />
 </p>
 
 # Commands

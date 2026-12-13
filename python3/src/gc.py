@@ -6,10 +6,11 @@ import gc
 #   - cyclic garbage collector (generational mark-and-sweep)
 #
 # Reference counting
-# 1) Object created, its count = 1
-# 2) The count goes up when you add a reference (count += 1)
-# 3) The count goes down when a reference goes away (ex: del, reassigning the name, etc.., count -= 1)
-# 4) When count = 0, the object is freed (__del__, decrease counter of every object it refers, frees memory)
+# 1) Object created, its count = 1.
+# 2) The count goes up when you add a reference (count += 1).
+# 3) The count goes down when a reference goes away (ex: del, reassigning the name, etc.., count -= 1).
+# 4) When count = 0, the object is freed (__del__, decrease counter of every object it refers, frees memory).
+# Note: without GIL - biased reference counting (object's owner thread uses non-atomic instructions, other threads not).
 #
 # Cyclic garbage collector
 # Only tracks container objects: sets, dicts, lists, class instances, etc..

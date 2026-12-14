@@ -4,6 +4,9 @@ import dis
 # Regular functions destroys their stack frame on return.
 # Yield pauses the function and saves its stack frame on the heap.
 #
+# PyGenObject / PyCoroObject => PyFrameObject (gi_frame)
+# gi_frame => f_back, f_code, f_lineno, f_locals, f_globals, f_builtins
+#
 # R = Regular function (return)
 # G = Generator function (yield)
 # +----------------------------------------------------------------------------------------------------+

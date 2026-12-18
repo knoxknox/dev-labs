@@ -33,7 +33,7 @@ $ ruby test/rate_limiter_test.rb
 ```
 
 Algorithms:
-- https://systemsdesign.cloud/SystemDesign/RateLimiter
+- https://www.system.design/SystemDesign/RateLimiter
 - https://vikas-kumar.medium.com/rate-limiting-techniques-245c3a5e9cad
 
 Redis Scripting:

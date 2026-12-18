@@ -7,5 +7,4 @@ ENV="stage" make uptime
 ```
 
 Documentation:
-- http://docs.ansible.com/ansible/intro_installation.html
-- http://docs.ansible.com/ansible/modules_by_category.html
+- https://docs.ansible.com/projects/ansible/latest/index.html

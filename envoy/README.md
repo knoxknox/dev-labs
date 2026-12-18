@@ -2,7 +2,7 @@
 
 ## Docs
 
-https://www.envoyproxy.io/docs/envoy/latest
+https://www.envoyproxy.io/docs/envoy/latest/
 
 ## Usage
 

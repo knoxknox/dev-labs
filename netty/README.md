@@ -14,11 +14,11 @@ The most used channels are: channel.NioSocketChannel (for client), channel.NioSe
 `Inbound`: only process read-in i/o event, `OutBound`: only process write-out i/o event, `InOutbound` process both.
 
 Pipeline with 5 handlers:
-<img src="static/netty-01.png"/>
+<img src="assets/netty-01.png"/>
 
 This pipeline is equivalent to the following logic.<br/>
 The input i/o event is process by handlers 1-3-4-5. The output is process by 5-2.
-<img src="static/netty-02.png"/>
+<img src="assets/netty-02.png"/>
 
 Inbound event propagation methods:
 - ChannelHandlerContext.fireChannelRegistered()
@@ -43,7 +43,7 @@ Outbound event propagation methods:
 
 ### Application
 
-<img src="static/netty-03.png"/>
+<img src="assets/netty-03.png"/>
 
 This example has 1 client and 1 server.<br/>
 Long connection is used for data transfering.<br/>

@@ -55,6 +55,12 @@ asyncio.run(run_concurrent())
 ##
 # Gather.
 #
+# Behaviour on exception:
+# - gather: keep running other tasks in the background;
+# - task group: cancels all other tasks, raises an ExceptionGroup;
+#
+# With return_exceptions set to true, returns exceptions as values instead.
+#
 async def gather_results():
   await asyncio.gather(sleep(1), sleep(3))
 

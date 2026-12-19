@@ -34,13 +34,13 @@ async def sleep(seconds):
   await asyncio.sleep(seconds)
   print(f"after {seconds} sec sleep")
 
-async def sequential():
+async def run_sequential():
   await sleep(1)
   await sleep(1)
   await asyncio.create_task(sleep(1))
   await asyncio.create_task(sleep(1))
 
-async def concurrent():
+async def run_concurrent():
   task1 = asyncio.create_task(sleep(1))
   task2 = asyncio.create_task(sleep(1))
   task3 = asyncio.create_task(sleep(1))
@@ -49,8 +49,8 @@ async def concurrent():
   await task1, task2, task3, task4, task5
 
 print('concurrency')
-asyncio.run(sequential())
-asyncio.run(concurrent())
+asyncio.run(run_sequential())
+asyncio.run(run_concurrent())
 
 ##
 # Gather.

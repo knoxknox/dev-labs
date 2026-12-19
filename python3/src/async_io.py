@@ -23,43 +23,82 @@ print(type(fn)) # <class 'function'>
 print(type(coroutine1)) # <class 'coroutine'>
 print(type(coroutine2)) # <class 'coroutine'>
 
+print('coroutines')
 asyncio.run(coroutine1) # coroutine1 after 1 sec sleep
 asyncio.run(coroutine2) # coroutine2 after 1 sec sleep
 
 ##
 # Run concurrently.
 #
-async def sleep1():
-  await asyncio.sleep(1)
-  print('after 1 sec sleep')
+async def sleep(seconds):
+  await asyncio.sleep(seconds)
+  print(f"after {seconds} sec sleep")
 
-async def sleep5():
-  await asyncio.sleep(5)
-  print('after 5 sec sleep')
+async def sequential():
+  await sleep(1)
+  await sleep(1)
+  await asyncio.create_task(sleep(1))
+  await asyncio.create_task(sleep(1))
 
-async def gather_sleep():
-  await asyncio.gather(sleep1(), sleep5())
+async def concurrent():
+  task1 = asyncio.create_task(sleep(1))
+  task2 = asyncio.create_task(sleep(1))
+  task3 = asyncio.create_task(sleep(1))
+  task4 = asyncio.create_task(sleep(1))
+  task5 = asyncio.create_task(sleep(1))
+  await task1, task2, task3, task4, task5
 
-print('asyncio.gather')
-asyncio.run(gather_sleep())
+print('concurrency')
+asyncio.run(sequential())
+asyncio.run(concurrent())
+
+##
+# Gather.
+#
+async def gather_results():
+  await asyncio.gather(sleep(1), sleep(3))
+
+async def gather_results_with_exceptions():
+  await asyncio.gather(sleep(1), sleep(3), return_exceptions=True)
+
+print('gather')
+asyncio.run(gather_results())
+asyncio.run(gather_results_with_exceptions())
 
 ##
 # Task and TaskGroup.
 #
 async def tasks():
-  await asyncio.create_task(sleep1())
-  await asyncio.create_task(sleep5())
-
-print('tasks')
-asyncio.run(tasks()) # awaits tasks to complete
+  await asyncio.create_task(sleep(1))
+  await asyncio.create_task(sleep(3))
 
 async def task_group():
   async with asyncio.TaskGroup() as group:
-    group.create_task(sleep1())
-    group.create_task(sleep5())
+    group.create_task(sleep(1))
+    group.create_task(sleep(3))
 
-print('task_group')
-asyncio.run(task_group()) # awaits tasks to complete
+print('tasks')
+asyncio.run(tasks())
+asyncio.run(task_group())
+
+##
+# Future.
+#
+async def futures():
+  loop = asyncio.get_running_loop()
+
+  future1 = loop.create_future()
+  future2 = loop.create_future()
+
+  loop.call_later(0.5, future1.set_result, 'done')
+  loop.call_later(0.5, future2.set_exception, Exception('error'))
+
+  await future1, future2
+  print(f"future1 done={future1.done()} result={future1.result()}")
+  print(f"future2 done={future2.done()} result={future2.exception()}")
+
+print('futures')
+asyncio.run(futures())
 
 ##
 # IO / CPU bound operations.
@@ -84,4 +123,5 @@ async def execute():
     result = await loop.run_in_executor(pool, cpu_bound)
     print('Result of cpu bound task from process pool executor', result)
 
+print('io/cpu')
 asyncio.run(execute())

@@ -8,7 +8,7 @@ class Order:
   amount: float
 
 class OrderProcessing:
-  def __init__(self, num_workers = 3, max_requests = 2):
+  def __init__(self, num_workers=3, max_requests=2):
     self.total_revenue = 0
     self.processed_count = 0
     self.num_workers = num_workers
@@ -19,7 +19,7 @@ class OrderProcessing:
     # Event: this flag signaling that system is ready to work
     self.system_ready = asyncio.Event()
 
-    # Condition: notifies auditor about changes every N orders
+    # Condition: notifies auditor when order processing finishes
     self.audit_condition = asyncio.Condition()
 
     # Semaphore: limits number of api requests to external service
@@ -81,7 +81,7 @@ class OrderProcessing:
 
   async def auditor(self, target_orders):
     await self.system_ready.wait()
-    print(f"[Auditor] Start")
+    print("[Auditor] Start")
 
     audit_every = 3
     last_audited_count = 0

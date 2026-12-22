@@ -45,8 +45,7 @@ async def run_concurrent():
   task2 = asyncio.create_task(sleep(1))
   task3 = asyncio.create_task(sleep(1))
   task4 = asyncio.create_task(sleep(1))
-  task5 = asyncio.create_task(sleep(1))
-  await task1, task2, task3, task4, task5
+  await asyncio.gather(task1, task2, task3, task4)
 
 print('concurrency')
 asyncio.run(run_sequential())
@@ -99,7 +98,7 @@ async def futures():
   loop.call_later(0.5, future1.set_result, 'done')
   loop.call_later(0.5, future2.set_exception, Exception('error'))
 
-  await future1, future2
+  await asyncio.gather(future1, future2, return_exceptions=True)
   print(f"future1 done={future1.done()} result={future1.result()}")
   print(f"future2 done={future2.done()} result={future2.exception()}")
 

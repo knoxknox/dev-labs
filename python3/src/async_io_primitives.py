@@ -70,8 +70,7 @@ class OrderProcessing:
 
       async with self.audit_condition:
         self.processed_count += 1
-        if self.processed_count % 3 == 0:
-          self.audit_condition.notify_all()
+        self.audit_condition.notify()
 
         self.queue.task_done()
 
@@ -83,12 +82,16 @@ class OrderProcessing:
     await self.system_ready.wait()
     print(f"[Auditor] Start")
 
-    while self.processed_count < target_orders:
-      async with self.audit_condition:
+    audit_every = 3
+    last_audited_count = 0
+
+    async with self.audit_condition:
+      while last_audited_count < target_orders:
         await self.audit_condition.wait_for(
-          lambda: self.processed_count % 3 == 0 and self.processed_count > 0 or self.processed_count >= target_orders
+          lambda: self.processed_count - last_audited_count >= audit_every or self.processed_count >= target_orders
         )
-        print(f"[Auditor] Interim audit: processed {self.processed_count} orders, revenue: ${self.total_revenue:.2f}")
+        last_audited_count = self.processed_count
+        print(f"[Auditor] Interim audit: processed {last_audited_count} orders, revenue: ${self.total_revenue:.2f}")
         await asyncio.sleep(0.1)
 
 async def main():

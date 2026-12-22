@@ -86,14 +86,14 @@ class OrderProcessing:
     audit_every = 3
     last_audited_count = 0
 
-    async with self.audit_condition:
-      while last_audited_count < target_orders:
+    while last_audited_count < target_orders:
+      async with self.audit_condition:
         await self.audit_condition.wait_for(
           lambda: self.processed_count - last_audited_count >= audit_every or self.processed_count >= target_orders
         )
         last_audited_count = self.processed_count
         print(f"[Auditor] Interim audit: processed {last_audited_count} orders, revenue: ${self.total_revenue:.2f}")
-        await asyncio.sleep(0.1)
+      await asyncio.sleep(0.1)
 
 async def main():
   num_workers = 3

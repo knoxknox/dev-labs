@@ -49,6 +49,7 @@ class OrderProcessing:
       print(f"[Producer] Order created #{order.uid} with sum ${order.amount}")
       await asyncio.sleep(random.uniform(0.1, 0.3))
 
+    self.queue.shutdown()
     print("[Producer] All orders were generated")
 
   async def worker(self, worker_id):
@@ -57,9 +58,9 @@ class OrderProcessing:
 
     while True:
       try:
-        order = await asyncio.wait_for(self.queue.get(), timeout=1.5)
-      except asyncio.TimeoutError:
-        print(f"[Worker-{worker_id}] Queue is empty")
+        order = await self.queue.get()
+      except asyncio.QueueShutDown:
+        print(f"[Worker-{worker_id}] Queue is closed")
         break
 
       await self.external_payment(order)

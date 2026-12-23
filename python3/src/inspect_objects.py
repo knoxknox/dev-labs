@@ -4,11 +4,11 @@ import traceback
 from queue import Queue
 
 def add(array, value):
-  return insert(array, 0, value)
+    return insert(array, 0, value)
 
 def insert(array, index, value):
-  traceback.print_stack()
-  return array.insert(index, value)
+    traceback.print_stack()
+    return array.insert(index, value)
 
 class BaseQueue(Queue): pass
 class BlockingQueue(BaseQueue): pass

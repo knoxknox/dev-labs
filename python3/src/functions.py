@@ -1,22 +1,22 @@
 def simple(arg):
-  return f"simple function {arg}"
+    return f"simple function {arg}"
 
 def conditional(arg):
-  if arg == 1:
-    def nested(arg):
-      return f"conditional function {arg}"
-  else:
-    def nested(arg):
-      return f"conditional function {arg}"
-  return nested
+    if arg == 1:
+        def nested(arg):
+            return f"conditional function {arg}"
+    else:
+        def nested(arg):
+            return f"conditional function {arg}"
+    return nested
 
 def nested_class(arg):
-  class NestedClass:
-    def __init__(self):
-      self.arg = arg
-    def output(self, arg):
-      print("output", self.arg, arg)
-  return NestedClass
+    class NestedClass:
+        def __init__(self):
+            self.arg = arg
+        def output(self, arg):
+            print("output", self.arg, arg)
+    return NestedClass
 
 print(simple(42)) # simple function 42
 

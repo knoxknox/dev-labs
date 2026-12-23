@@ -31,17 +31,17 @@ import dis
 #
 
 def increment():
-  x = 1
-  yield x # pause point 1
+    x = 1
+    yield x # pause point 1
 
-  x += 1
-  yield x # pause point 2
+    x += 1
+    yield x # pause point 2
 
 def print_bytecode(gen):
-  lasti = gen.gi_frame.f_lasti
-  for i in dis.get_instructions(gen.gi_code):
-    pointer = ">" if i.offset == lasti else " "
-    print(f"{pointer} {i.offset:<4} {i.opname:<20} {i.argrepr}")
+    lasti = gen.gi_frame.f_lasti
+    for i in dis.get_instructions(gen.gi_code):
+        pointer = ">" if i.offset == lasti else " "
+        print(f"{pointer} {i.offset:<4} {i.opname:<20} {i.argrepr}")
 
 gen = increment()
 

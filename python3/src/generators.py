@@ -7,10 +7,10 @@
 #
 
 def generator(limit):
-  index = 0
-  while index < limit:
-    index += 1
-    yield index
+    index = 0
+    while index < limit:
+        index += 1
+        yield index
 
 for i in generator(1_000_000_000): print(i)
 
@@ -20,12 +20,12 @@ for i in generator(1_000_000_000): print(i)
 #
 
 def coroutine():
-  result = ""
-  while True:
-    input = yield result
-    result = input.upper()
+    result = ""
+    while True:
+        input = yield result
+        result = input.upper()
 
-  return result
+    return result
 
 generator = coroutine()
 

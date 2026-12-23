@@ -3,52 +3,52 @@
 # Inherits from `type` metaclass.
 #
 class Car(type):
-  def __getattr__(self, name):
-    def method_missing(*args, **kwargs):
-      print("method_missing", args, kwargs)
-    return method_missing
+    def __getattr__(self, name):
+        def method_missing(*args, **kwargs):
+            print("method_missing", args, kwargs)
+        return method_missing
 
 ##
 # Specify custom metaclass.
 # By default metaclass is `type`.
 #
 class Mazda(metaclass=Car):
-  __owner = "Toyota"
-  __headquarter = "Japan"
+    __owner = "Toyota"
+    __headquarter = "Japan"
 
-  @classmethod
-  def model(cls, arg):
-    return f"Mazda model {arg}"
+    @classmethod
+    def model(cls, arg):
+        return f"Mazda model {arg}"
 
-  def owner_details(self):
-    return f"{self.__owner} ({self.__headquarter})"
+    def owner_details(self):
+        return f"{self.__owner} ({self.__headquarter})"
 
 ##
 # Specify custom metaclass.
 # By default metaclass is `type`.
 #
 class Porsche(metaclass=Car):
-  __owner = "Porsche SE"
-  __headquarter = "Germany"
+    __owner = "Porsche SE"
+    __headquarter = "Germany"
 
-  @classmethod
-  def model(cls, arg):
-    return f"Porsche model {arg}"
+    @classmethod
+    def model(cls, arg):
+        return f"Porsche model {arg}"
 
-  def owner_details(self):
-    return f"{self.__owner} ({self.__headquarter})"
+    def owner_details(self):
+        return f"{self.__owner} ({self.__headquarter})"
 
 ##
 # Specify parent class.
 # All methods are inherited from parent.
 #
 class PorscheBoxster(Porsche):
-  @classmethod
-  def model(cls, arg):
-    return f"Porsche Boxster model {arg}"
+    @classmethod
+    def model(cls, arg):
+        return f"Porsche Boxster model {arg}"
 
-  def owner_details(self):
-    return f"Porsche Boxster {super().owner_details()}"
+    def owner_details(self):
+        return f"Porsche Boxster {super().owner_details()}"
 
 print(Car) # <class 'classes.Car'>
 print(Mazda) # <class 'classes.Mazda'>

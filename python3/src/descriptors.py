@@ -8,54 +8,54 @@ from abc import ABC, abstractmethod
 #
 
 class Validator(ABC):
-  @abstractmethod
-  def validate(self, value):
-    pass
+    @abstractmethod
+    def validate(self, value):
+        pass
 
-  def __set_name__(self, owner, name):
-    self.attribute = name
-    self.private_name = f"__{name}"
+    def __set_name__(self, owner, name):
+        self.attribute = name
+        self.private_name = f"__{name}"
 
-  def __get__(self, obj, objtype=None):
-    return getattr(obj, self.private_name)
+    def __get__(self, obj, objtype=None):
+        return getattr(obj, self.private_name)
 
-  def __set__(self, obj, value):
-    self.validate(value)
-    setattr(obj, self.private_name, value)
+    def __set__(self, obj, value):
+        self.validate(value)
+        setattr(obj, self.private_name, value)
 
 class NumberValidator(Validator):
-  def __init__(self, min=None, max=None):
-    self.min = min
-    self.max = max
+    def __init__(self, min=None, max=None):
+        self.min = min
+        self.max = max
 
-  def validate(self, value):
-    if not isinstance(value, (int, float)):
-      raise TypeError(f'Value "{self.attribute}" is not int or float')
-    if self.min is not None and value < self.min:
-      raise ValueError(f'Validation failed "{self.attribute}" min value is {self.min}')
-    if self.max is not None and value > self.max:
-      raise ValueError(f'Validation failed "{self.attribute}" max value is {self.max}')
+    def validate(self, value):
+        if not isinstance(value, (int, float)):
+            raise TypeError(f'Value "{self.attribute}" is not int or float')
+        if self.min is not None and value < self.min:
+            raise ValueError(f'Validation failed "{self.attribute}" min value is {self.min}')
+        if self.max is not None and value > self.max:
+            raise ValueError(f'Validation failed "{self.attribute}" max value is {self.max}')
 
 class StringValidator(Validator):
-  def __init__(self, min=None, max=None):
-    self.min = min
-    self.max = max
+    def __init__(self, min=None, max=None):
+        self.min = min
+        self.max = max
 
-  def validate(self, value):
-    if not isinstance(value, str):
-      raise TypeError(f'Value "{self.attribute}" is not a string')
-    if self.min is not None and len(value) < self.min:
-      raise ValueError(f'Validation failed "{self.attribute}" min length is {self.min}')
-    if self.max is not None and len(value) > self.max:
-      raise ValueError(f'Validation failed "{self.attribute}" max length is {self.max}')
+    def validate(self, value):
+        if not isinstance(value, str):
+            raise TypeError(f'Value "{self.attribute}" is not a string')
+        if self.min is not None and len(value) < self.min:
+            raise ValueError(f'Validation failed "{self.attribute}" min length is {self.min}')
+        if self.max is not None and len(value) > self.max:
+            raise ValueError(f'Validation failed "{self.attribute}" max length is {self.max}')
 
 class Example:
-  age = NumberValidator(min=18, max=60)
-  name = StringValidator(min=10, max=30)
+    age = NumberValidator(min=18, max=60)
+    name = StringValidator(min=10, max=30)
 
-  def __init__(self, age, name):
-    self.age = age
-    self.name = name
+    def __init__(self, age, name):
+        self.age = age
+        self.name = name
 
 Example(18, "test")
 Example(None, None) # Value "age" is not int or float

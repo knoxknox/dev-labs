@@ -37,16 +37,16 @@ from urllib.request import urlopen as request
 #
 
 class Counter:
-  def __init__(self):
-    self.counter = 0
-    self.lock = Lock()
+    def __init__(self):
+        self.counter = 0
+        self.lock = Lock()
 
-  def increment(self, name):
-    with self.lock:
-      self.counter += 1
-      if name != "T1" and name != "T2":
-        request("http://example.com").read()
-      print(f"{name} send {self.counter}th request")
+    def increment(self, name):
+        with self.lock:
+            self.counter += 1
+            if name != "T1" and name != "T2":
+                request("http://example.com").read()
+            print(f"{name} send {self.counter}th request")
 
 counter = Counter()
 Thread(target=counter.increment, args=("T1",)).start() # w/o lock T1 => 1, with lock T1 => 1

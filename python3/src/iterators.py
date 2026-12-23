@@ -26,18 +26,18 @@
 # for i in numbers: print(i) # produces ~40GB of memory
 
 class CharIterator:
-  def __init__(self, values):
-    self.values = values
+    def __init__(self, values):
+        self.values = values
 
-  def __iter__(self):
-    self.i = 0
-    return self
+    def __iter__(self):
+        self.i = 0
+        return self
 
-  def __next__(self):
-    self.i += 1
-    if self.i > len(self.values):
-      raise StopIteration
-    return self.values[self.i - 1]
+    def __next__(self):
+        self.i += 1
+        if self.i > len(self.values):
+            raise StopIteration
+        return self.values[self.i - 1]
 
 for char in CharIterator(["a", "b", "c", "d"]):
-  print(f"next character in iteration is {char}")
+    print(f"next character in iteration is {char}")

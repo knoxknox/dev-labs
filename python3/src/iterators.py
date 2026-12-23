@@ -39,5 +39,5 @@ class CharIterator:
       raise StopIteration
     return self.values[self.i - 1]
 
-for char in CharIterator(['a', 'b', 'c', 'd']):
+for char in CharIterator(["a", "b", "c", "d"]):
   print(f"next character in iteration is {char}")

@@ -1,7 +1,7 @@
 import dis
 
 # CPython bytecode disassembling
-dis.dis('for i in range(1, 10): print(i)')
+dis.dis("for i in range(1, 10): print(i)")
 
 # 0           0 RESUME                   0
 # 1           2 PUSH_NULL

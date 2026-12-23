@@ -8,8 +8,8 @@ def custom_function(): pass
 print(type(None))            # <class 'NoneType'>
 print(type(True))            # <class 'bool'>
 print(type(False))           # <class 'bool'>
-print(type('str'))           # <class 'str'>
-print(type(b'bytes'))        # <class 'bytes'>
+print(type("str"))           # <class 'str'>
+print(type(b"bytes"))        # <class 'bytes'>
 print(type(42))              # <class 'int'>
 print(type(42.5))            # <class 'float'>
 print(type(complex(42)))     # <class 'complex'>

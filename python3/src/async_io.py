@@ -14,16 +14,16 @@ import concurrent.futures
 
 async def fn(name):
   await asyncio.sleep(1)
-  print(f'{name} after 1 sec sleep')
+  print(f"{name} after 1 sec sleep")
 
-coroutine1 = fn('coroutine1')
-coroutine2 = fn('coroutine2')
+coroutine1 = fn("coroutine1")
+coroutine2 = fn("coroutine2")
 
 print(type(fn)) # <class 'function'>
 print(type(coroutine1)) # <class 'coroutine'>
 print(type(coroutine2)) # <class 'coroutine'>
 
-print('coroutines')
+print("coroutines")
 asyncio.run(coroutine1) # coroutine1 after 1 sec sleep
 asyncio.run(coroutine2) # coroutine2 after 1 sec sleep
 
@@ -47,7 +47,7 @@ async def run_concurrent():
   task4 = asyncio.create_task(sleep(1))
   await asyncio.gather(task1, task2, task3, task4)
 
-print('concurrency')
+print("concurrency")
 asyncio.run(run_sequential())
 asyncio.run(run_concurrent())
 
@@ -66,7 +66,7 @@ async def gather_results():
 async def gather_results_with_exceptions():
   await asyncio.gather(sleep(1), sleep(3), return_exceptions=True)
 
-print('gather')
+print("gather")
 asyncio.run(gather_results())
 asyncio.run(gather_results_with_exceptions())
 
@@ -82,7 +82,7 @@ async def task_group():
     group.create_task(sleep(1))
     group.create_task(sleep(3))
 
-print('tasks')
+print("tasks")
 asyncio.run(tasks())
 asyncio.run(task_group())
 
@@ -95,21 +95,21 @@ async def futures():
   future1 = loop.create_future()
   future2 = loop.create_future()
 
-  loop.call_later(0.5, future1.set_result, 'done')
-  loop.call_later(0.5, future2.set_exception, Exception('error'))
+  loop.call_later(0.5, future1.set_result, "done")
+  loop.call_later(0.5, future2.set_exception, Exception("error"))
 
   await asyncio.gather(future1, future2, return_exceptions=True)
   print(f"future1 done={future1.done()} result={future1.result()}")
   print(f"future2 done={future2.done()} result={future2.exception()}")
 
-print('futures')
+print("futures")
 asyncio.run(futures())
 
 ##
 # IO / CPU bound operations.
 #
 def io_bound():
-  with open('/dev/urandom', 'rb') as file:
+  with open("/dev/urandom", "rb") as file:
     return file.read(100) # can block the event loop
 
 def cpu_bound():
@@ -121,12 +121,12 @@ async def execute():
   # IO bound operations should run in thread pool
   with concurrent.futures.ThreadPoolExecutor() as pool:
     result = await loop.run_in_executor(pool, io_bound)
-    print('Result of io bound task from thread pool executor', result)
+    print("Result of io bound task from thread pool executor", result)
 
   # CPU bound operations should run in process pool
   with concurrent.futures.ProcessPoolExecutor() as pool:
     result = await loop.run_in_executor(pool, cpu_bound)
-    print('Result of cpu bound task from process pool executor', result)
+    print("Result of cpu bound task from process pool executor", result)
 
-print('io/cpu')
+print("io/cpu")
 asyncio.run(execute())

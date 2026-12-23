@@ -14,7 +14,7 @@ class Validator(ABC):
 
   def __set_name__(self, owner, name):
     self.attribute = name
-    self.private_name = f'__{name}'
+    self.private_name = f"__{name}"
 
   def __get__(self, obj, objtype=None):
     return getattr(obj, self.private_name)
@@ -57,10 +57,10 @@ class Example:
     self.age = age
     self.name = name
 
-Example(18, 'test')
+Example(18, "test")
 Example(None, None) # Value "age" is not int or float
 Example(1, None) # Validation failed "age" min value is 18
 Example(90, None) # Validation failed "age" max value is 60
 Example(18, None) # Value "name" is not a string
-Example(18, 'x') # Validation failed "name" min length is 10
-Example(18, 'x' * 100) # Validation failed "name" max length is 30
+Example(18, "x") # Validation failed "name" min length is 10
+Example(18, "x" * 100) # Validation failed "name" max length is 30

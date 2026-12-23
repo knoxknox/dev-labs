@@ -6,16 +6,16 @@ def producer(id, queue):
   for i in range(100):
     queue.put(i)
     time.sleep(0.1)
-    print(f'Producer {id} send {i}')
+    print(f"Producer {id} send {i}")
 
 def consumer(id, queue):
   while True:
     time.sleep(0.5)
     value = queue.get()
-    print(f'Consumer {id} read {value}')
+    print(f"Consumer {id} read {value}")
     queue.task_done() # current task is complete
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   queue = Queue()
 
   producers = []
@@ -33,4 +33,4 @@ if __name__ == '__main__':
     thread.start()
 
   queue.join()
-  print('all tasks completed')
+  print("all tasks completed")

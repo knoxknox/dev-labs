@@ -6,17 +6,17 @@ def producer(id, queue):
   for i in range(100):
     queue.put(i)
     time.sleep(0.1)
-    print(f'[pid={os.getpid()}] Producer {id} send {i}')
+    print(f"[pid={os.getpid()}] Producer {id} send {i}")
   queue.join() # blocks until all items have been processed
 
 def consumer(id, queue):
   while True:
     time.sleep(0.5)
     value = queue.get()
-    print(f'[pid={os.getpid()}] Consumer {id} read {value}')
+    print(f"[pid={os.getpid()}] Consumer {id} read {value}")
     queue.task_done() # processing of the current task is complete
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   cpus = os.cpu_count()
   queue = JoinableQueue()
 

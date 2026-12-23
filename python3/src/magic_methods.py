@@ -11,7 +11,7 @@ class Queue(BaseQueue):
     result = []
     while not self.empty():
       result.append(self.get())
-    return ','.join(map(str, result))
+    return ",".join(map(str, result))
 
 queue = Queue()
 queue + 1 # calls __add__
@@ -30,18 +30,18 @@ class Person:
     return len(self.name)
 
   def __repr__(self):
-    return f'Person: {self.name}'
+    return f"Person: {self.name}"
 
   def __call__(self, arg):
-    print('Called with arg', arg)
+    print("Called with arg", arg)
 
   def __mul__(self, times):
     if type(times) is int:
       self.name = self.name * times
       return self
-    raise TypeError('incorrect type, should be int')
+    raise TypeError("incorrect type, should be int")
 
-jdoe = Person('jdoe')
+jdoe = Person("jdoe")
 jdoe(42) # calls __call__
 print(jdoe) # calls __repr__
 print(len(jdoe)) # calls __len__

@@ -44,13 +44,13 @@ class Counter:
   def increment(self, name):
     with self.lock:
       self.counter += 1
-      if name != 'T1' and name != 'T2':
-        request('http://example.com').read()
-      print(f'{name} send {self.counter}th request')
+      if name != "T1" and name != "T2":
+        request("http://example.com").read()
+      print(f"{name} send {self.counter}th request")
 
 counter = Counter()
-Thread(target=counter.increment, args=('T1',)).start() # w/o lock T1 => 1, with lock T1 => 1
-Thread(target=counter.increment, args=('T2',)).start() # w/o lock T2 => 2, with lock T2 => 2
-Thread(target=counter.increment, args=('T3',)).start() # w/o lock T3 => 5, with lock T3 => 3
-Thread(target=counter.increment, args=('T4',)).start() # w/o lock T4 => 5, with lock T4 => 4
-Thread(target=counter.increment, args=('T5',)).start() # w/o lock T5 => 5, with lock T5 => 5
+Thread(target=counter.increment, args=("T1",)).start() # w/o lock T1 => 1, with lock T1 => 1
+Thread(target=counter.increment, args=("T2",)).start() # w/o lock T2 => 2, with lock T2 => 2
+Thread(target=counter.increment, args=("T3",)).start() # w/o lock T3 => 5, with lock T3 => 3
+Thread(target=counter.increment, args=("T4",)).start() # w/o lock T4 => 5, with lock T4 => 4
+Thread(target=counter.increment, args=("T5",)).start() # w/o lock T5 => 5, with lock T5 => 5

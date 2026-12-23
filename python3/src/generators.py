@@ -20,7 +20,7 @@ for i in generator(1_000_000_000): print(i)
 #
 
 def coroutine():
-  result = ''
+  result = ""
   while True:
     input = yield result
     result = input.upper()
@@ -30,6 +30,6 @@ def coroutine():
 generator = coroutine()
 
 next(generator) # init generator
-print(generator.send('test1')) # TEST1
-print(generator.send('test2')) # TEST2
+print(generator.send("test1")) # TEST1
+print(generator.send("test2")) # TEST2
 generator.close() # clean itself up and exit

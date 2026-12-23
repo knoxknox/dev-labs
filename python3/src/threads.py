@@ -2,6 +2,7 @@ import time
 from queue import Queue
 from threading import Thread
 
+
 def producer(id, queue):
     for i in range(100):
         queue.put(i)

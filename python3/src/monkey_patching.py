@@ -1,5 +1,6 @@
 from classes import Mazda
 
+
 def model_mock(self, _):
     print("mazda model mock version")
 

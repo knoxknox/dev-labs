@@ -1,5 +1,6 @@
 from queue import Queue as BaseQueue
 
+
 ##
 # Monkey patching base classes.
 #

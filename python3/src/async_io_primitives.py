@@ -1,6 +1,7 @@
-import random
 import asyncio
+import random
 from dataclasses import dataclass
+
 
 @dataclass
 class Order:

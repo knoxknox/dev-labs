@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 
+
 @contextmanager
 def lock(target):
     print("acquire resource")

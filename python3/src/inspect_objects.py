@@ -1,7 +1,7 @@
 import inspect
 import traceback
-
 from queue import Queue
+
 
 def add(array, value):
     return insert(array, 0, value)

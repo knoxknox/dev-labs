@@ -1,5 +1,6 @@
 from collections import namedtuple
 
+
 def OpenStruct(**kwargs):
     field_names = " ".join(kwargs.keys())
     return namedtuple("OpenStruct", field_names)(**kwargs)

@@ -1,6 +1,7 @@
 import os
 import time
-from multiprocessing import Process, JoinableQueue
+from multiprocessing import JoinableQueue, Process
+
 
 def producer(id, queue):
     for i in range(100):
